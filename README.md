@@ -1,21 +1,33 @@
 # WindowsClearCache
 
-Simple scripts to clear temp files, browser cache/history, caches for applications like Microsoft Teams, Slack, Discord, Opera,
-and OneDrive, and remove Windows Defender scan and definition update backups (including the NisBackup folder), Windows dump files, and Windows Error Reporting (WER) temp files
+Preview how much space you could reclaim from Windows profiles, browser data and application caches.
+Run the PowerShell script on demand or use the NSIS installer to schedule weekly cleanup.
+
+[Installation](#installation) · [Options](#how-to-run) · [Compatibility](#tested-on-following-windows-versions)
+
+## Preview one profile
+
+Open PowerShell 5 or later as an administrator in the source directory.
+For an active local account whose profile folder matches its username, run the following command.
+
+```powershell
+.\DriveClean.ps1 -DryRun -Verbose -CleanSystem:$false -IncludeUsers $env:USERNAME
+```
+
+Check the paths and the estimated space in the final summary. This example skips system cleanup.
+Removing `-DryRun` deletes data, which can include browsing history. Review the selection before scheduling a run.
 
 ## Installation
 
-1) Build the graphical installer by running `makensis WindowsClearCache.nsi` (or download a pre-built `WindowsClearCacheInstaller.exe`).
-   - A GitHub Actions workflow builds the installer and attaches it to a release when you push a tag such as `v1.0.0`.
+1) Install [NSIS](https://nsis.sourceforge.io/) and build the installer with `makensis WindowsClearCache.nsi`.
 2) Run `WindowsClearCacheInstaller.exe` as an administrator.
    - The installer launches `cleanmgr.exe /sageset:1` so you can configure Disk Cleanup before the first run.
    - You can choose to create a weekly scheduled task that runs the cleanup with highest privileges.
-   - The cleaner script is copied to `c:\Program Files\WindowsClearCache`.
+   - The installer copies the cleaner to your selected directory.
 
 ## How To Run
 
-After installation you can run the cleaner manually with:
-`powershell.exe -ExecutionPolicy Bypass -File "%ProgramFiles%\WindowsClearCache\DriveClean.ps1"`
+From the installation directory, run `.\DriveClean.ps1 -DryRun -Verbose` in an elevated PowerShell session to preview both system and user cleanup.
 
 Optional flags:
 
